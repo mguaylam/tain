@@ -84,7 +84,33 @@ Les commandes `04 08` à `04 0b` peuvent laisser l'appareil sans programme. Le
 firmware n'a jamais été publié : mirware le téléchargeait depuis les serveurs
 de Violet, qui n'existent plus. `mirror.py` refuse de les envoyer.
 
-Le décodage des numéros de version reste incertain.
+Les versions tiennent sur trois entiers de 16 bits, en gros-boutiste. Par
+exemple, `00 0f 00 4f 03 32` se lit 0.15.79.818. La capture de l'outil d'usine
+le confirme : elle affiche `000E004E0331` comme version 0.14.78.817.
+Notre appareil a l'application 0.15.79.818 et le bootloader 0.10.75.750.
+
+| `03 05` | `00 96` | `ff 02` | commande inconnue pour ce firmware | vérifié |
+| `03 06` | `00 96` ou `32` | `ff 01` | acceptée, effet inconnu. Ce n'est pas le volume : aucun changement audible ni dans `03 08`. | vérifié |
+
+## L'outil de test d'usine
+
+Une capture de « Mirror Factory Test Tool 0.12 », l'outil de test de Violet,
+a survécu sur Blogger
+(`2.bp.blogspot.com/_NcFT1bJ_drE/SPRnEuvht3I/AAAAAAAABek/GIx05u3bGz8/s1600/MirrorFactoryTestTool.jpg`).
+Elle montre ses fonctions de chorégraphie :
+
+- **Download Choreo** (`id`, `bank`) : c'est `03 01`. Les deux premiers mots
+  sont donc l'**identifiant** et la **banque** (mirware utilisait id 12,
+  banque 0).
+- **Play Choreo** (`id`, `bank`) : c'est `03 04`.
+- **Reset all Choreos** : c'est `03 03`.
+- **Set Volume** (`vol`, 150 dans l'exemple) : nous n'avons pas trouvé la
+  commande. `03 05` est inconnue, et `03 06` ne change pas le volume.
+- **Get Choreo Info** (`vol`, `heap`) : c'est `03 07`.
+- « Magic Playback » et « Start Test » : sens et commandes inconnus.
+
+Son journal de paquets note les trames sous la forme `type.cmd.msgid.len`, par
+exemple `getmirrorid [1.1.1.0]` ou `applversion [4.5.2.6] 000E004E0331`.
 
 ## État des chorégraphies (`03 08`)
 
@@ -146,6 +172,18 @@ l'instruction précédente.
 | `01` | t | tempo : un pas dure t × 10 ms | vérifié (accepté) |
 | `07` | led r g b `00 00` | couleur d'une LED | vérifié |
 | `08` | … | moteur des oreilles sur le Nabaztag, sans objet ici | – |
+| `10` | – | note MIDI aléatoire sur le Nabaztag. Sur le mir:ror : aucun son. | vérifié |
+| `06` | ? | réservé sur le Nabaztag. Sur le mir:ror : la mémoire libre tombe à 0 et y reste jusqu'au rebranchement. Aucun son entendu. | vérifié |
+
+Le firmware du Nabaztag (publié par Mindscape, voir
+[ServerlessNabaztag](https://github.com/andreax79/ServerlessNabaztag/blob/master/firmware/chor/choreographic.mtl))
+définit aussi `09` (toutes les LED), `0a` (éteindre une LED), `0e` (palette),
+`11` à `14` (oreilles, saut conditionnel, attente de fin du son). Sur le
+Nabaztag, un code inconnu termine la chorégraphie.
+
+Un balayage des codes `02` à `06`, `0b` à `0d`, `0f` et `11` à `20` (chacun
+suivi de 6 octets nuls) n'a révélé aucun son. Seul `06` a eu un effet mesurable,
+et les mesures après lui sont faussées par la mémoire restée à 0.
 
 - L'en-tête Nabaztag de 4 octets (longueur, gros-boutiste) et les 4 octets
   nuls de fin sont acceptés, mais **pas nécessaires** : la chorégraphie joue
@@ -185,6 +223,12 @@ réaction d'origine.
 
 ## Problèmes ouverts
 
+- **Gels pendant les réactions.** Les gels semblent arriver quand
+  l'ordinateur envoie une commande, même une simple lecture d'état, pendant
+  que l'appareil joue une de ses réactions (puce posée, retournement).
+  Hypothèse : son lecteur de chorégraphies se coince. Le retournement ou
+  `03 03` le débloquent parfois, le rebranchement toujours. Règle prudente :
+  ne rien envoyer pendant qu'il réagit.
 - **Gels spontanés.** Par moments, l'appareil cesse de réagir aux puces, puis
   se « dégèle » tout seul, même quand l'ordinateur ne lui envoie rien. Pendant
   ce temps, il reste en mode `04`. Une fois, il a aussi semblé redémarrer, sans
