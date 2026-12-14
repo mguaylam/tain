@@ -57,7 +57,8 @@ sens donné ici a été vérifié.
 | Trame | Sens |
 |---|---|
 | `ff 01` | **OK**, accusé de réception. mirlite l'appelait à tort « paramètres invalides ». |
-| `ff 02` | commande inconnue (mirlite) |
+| `ff 02` | commande inconnue (mirlite, nomzit) |
+| `ff 03` | interface inconnue, ou erreur de firmware : nomzit l'obtient pour `04 00` à `04 03` |
 | `ff 32` | plus de place pour la chorégraphie (code) |
 | `ff 33` | chorégraphie non définie (vérifié et code) |
 | `ff c8` | traité par mirware dans le chemin des accusés de réception, sens inconnu |
@@ -68,6 +69,7 @@ sens donné ici a été vérifié.
 |---|---|---|---|---|
 | `01 01` | – | `01 02` + 4 octets | Identifiant. Notre appareil renvoie `ff ff f4 83`, soit le numéro de série USB `384FFFFF` avec les quartets inversés. | vérifié |
 | `01 03` | – | `01 04` ou `01 05` | orientation | vérifié |
+| `01 ff` | quelconques | `01 ff` + les mêmes données | écho (nomzit) | source |
 | `03 01` | emplacement(2) `00 00` taille(2) + ≤ 53 octets | `ff 01` | début d'envoi d'une chorégraphie | vérifié |
 | `03 02` | ≤ 59 octets | `ff 01` | suite des données de la chorégraphie | vérifié |
 | `03 03` | – | `ff 01` | remet les chorégraphies d'origine et **rend le mode normal** | vérifié |
@@ -208,6 +210,41 @@ fonctionnent séparément sur chacun.
 Au retour en mode normal (`03 03`), l'anneau s'allume en blanc : c'est sa
 réaction d'origine.
 - Les instructions de son sont inconnues.
+
+## Ce que faisait la plateforme Violet
+
+Le code source du serveur de Violet a été publié par Mindscape en 2011
+(`code.google.com/p/nabaztag-source-code`, archivé sur
+`storage.googleapis.com/google-code-archive-source/v2/code.google.com/nabaztag-source-code/source-archive.zip`).
+On y apprend :
+
+- `WEB-INF/conf/mirror.properties` déclare ce que le mir:ror sait faire :
+  `net.violet.choregraphy.mirror = 1`, `net.violet.sound = 1`,
+  `net.violet.palette = 0` et `net.violet.tts = 0`.
+- Les sons venaient de **MP3 que mirware jouait sur les haut-parleurs de
+  l'ordinateur**, pas sur le haut-parleur du mir:ror.
+- Les chorégraphies étaient les **mêmes fichiers `.chor` que pour le
+  Nabaztag**, produits par `net.violet.platform.chor.DanceGenerator` : tempo
+  `01`, LED `07`, palette `0e`, moteur `08`. La plateforme n'avait donc aucun
+  moyen documenté de faire jouer un son au haut-parleur du mir:ror :
+  celui-ci ne semble servir qu'à ses réactions d'origine.
+
+## Autres sources
+
+- [Phil, « Decoding the mir:ror comms protocol »](https://web.archive.org/web/20120304064850/http://blog.nomzit.com/2010/01/30/decoding-the-mirror-comms-protocol/)
+  (2010). Il a envoyé toutes les commandes sans paramètre. Interface `03` :
+  `03 01`, `03 03` et `03 06` → `ff 01`, `03 04` → `ff 33`, `03 07` →
+  `04 64 00 f8`. Il a entendu des « chirps » pendant qu'il explorait
+  l'interface `03`. Il a **rendu son mir:ror inutilisable** en balayant
+  l'interface `04` (en cause : `04 09`, qui fait entrer l'appareil dans le
+  mode de mise à jour USB). Dans les commentaires, il dit que l'anneau est
+  éclairé par trois LED, et que débrancher le haut-parleur a aussi coupé le
+  capteur d'orientation.
+- [guyou/ref-lect](https://github.com/guyou/ref-lect) (2015) : pilote en Vala,
+  module PAM pour s'authentifier avec une puce, `erawrim`. Il ne connaît pas
+  plus de commandes.
+- Le forum [nabaztag.forumactif.fr, section mir:ror](https://nabaztag.forumactif.fr/f70-mirror-mon-beau-mirror) :
+  en 2015, personne ne savait changer les couleurs ni les sons.
 
 ## Historique
 
