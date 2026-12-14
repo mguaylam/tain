@@ -7,7 +7,7 @@ Voir docs/protocole.md pour le détail du protocole.
     mirror.py info                        identifiant, versions, orientation, état
     mirror.py etat [--duree S]            sonder l'état des chorégraphies chaque seconde
     mirror.py brut CMD [DATA] [--duree S] envoyer une commande brute (hex), afficher les réponses
-    mirror.py couleur RRGGBB [--led 0-4] [--duree S] [--pas MS] [--sans-retour]
+    mirror.py couleur RRGGBB [--led 0] [--duree S] [--pas MS] [--sans-retour]
                                           jouer une couleur sur des LED puis revenir à la normale
     mirror.py chore FICHIER [--sans-retour]
                                           envoyer et jouer une chorégraphie (emplacement 12)
@@ -141,7 +141,7 @@ def main():
     s = sp.add_parser("etat"); s.add_argument("--duree", type=float, default=10)
     s = sp.add_parser("brut"); s.add_argument("cmd"); s.add_argument("data", nargs="?", default="")
     s.add_argument("--duree", type=float, default=2)
-    s = sp.add_parser("couleur"); s.add_argument("rgb"); s.add_argument("--led", default="0-4")
+    s = sp.add_parser("couleur"); s.add_argument("rgb"); s.add_argument("--led", default="0")
     s.add_argument("--duree", type=float, default=2); s.add_argument("--pas", type=int, default=100)
     s.add_argument("--sans-retour", action="store_true")
     s = sp.add_parser("chore"); s.add_argument("fichier"); s.add_argument("--sans-retour", action="store_true")

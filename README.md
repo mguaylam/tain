@@ -22,8 +22,8 @@ Rebranche ensuite le mir:ror.
 ```sh
 ./mirror.py ecoute                 # puces posées/retirées, retournements (Ctrl-C pour quitter)
 ./mirror.py info                   # identifiant, versions, orientation, état
-./mirror.py couleur ff0000         # LED 0 à 4 en rouge pendant 2 s, puis retour à la normale
-./mirror.py couleur 00ff00 --led 2 --duree 3
+./mirror.py couleur ff0000         # tout l'anneau en rouge pendant 2 s, puis retour à la normale
+./mirror.py couleur 00ff00 --led 1 --duree 3   # le tiers près du câble en vert
 ./mirror.py normal                 # remettre ses réactions d'origine
 ./mirror.py brut 0307              # envoyer une commande brute
 ```

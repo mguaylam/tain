@@ -150,11 +150,25 @@ l'instruction précédente.
 - L'en-tête Nabaztag de 4 octets (longueur, gros-boutiste) et les 4 octets
   nuls de fin sont acceptés, mais **pas nécessaires** : la chorégraphie joue
   aussi sans.
-- Nous avons adressé les LED 0 à 4 sans savoir lesquelles existent
-  physiquement.
 - Un bruit sort du haut-parleur au début de chaque chorégraphie de couleurs.
-  Il dure plus longtemps sans l'en-tête. Piste : l'appel de courant des LED à
-  pleine intensité. À vérifier.
+  Il dure plus longtemps sans l'en-tête. À intensité réduite (25 %), ce n'est
+  plus qu'un léger bip. Piste : un parasite électrique des LED dans l'ampli.
+
+### LED (vérifié)
+
+L'anneau est fait de trois segments RGB. Le rouge, le vert et le bleu
+fonctionnent séparément sur chacun.
+
+| LED | Effet |
+|---|---|
+| 0 | tout l'anneau à la fois |
+| 1 | le tiers près du câble |
+| 2 | le deuxième tiers |
+| 3 | le troisième tiers |
+| 4 et plus | rien de visible |
+
+Au retour en mode normal (`03 03`), l'anneau s'allume en blanc : c'est sa
+réaction d'origine.
 - Les instructions de son sont inconnues.
 
 ## Historique
