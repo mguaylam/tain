@@ -1,0 +1,180 @@
+# Protocole USB du Violet mir:ror
+
+Ce document rassemble ce qui est connu du protocole du mir:ror (USB `1da8:1301`).
+Les sources sont :
+
+- le désassemblage de `libMirrorCoreLib.so`, la bibliothèque du logiciel officiel
+  « mirware » pour Linux (version 2008, récupérée sur la Wayback Machine) ;
+- le code de [mirlite](https://github.com/suan/mirlite) et de
+  [ruby-mirror](https://github.com/leh/ruby-mirror) ;
+- nos essais du 14 décembre 2026 sur un mir:ror, numéro de série `384FFFFF`.
+
+Chaque point porte une étiquette : **vérifié** (testé sur l'appareil),
+**code** (lu dans mirware sans être testé) ou **hypothèse**.
+
+## Matériel
+
+- USB full-speed, classe HID générique. Le descripteur ne déclare aucun usage
+  standard : page `0xFF00` (vendeur), 64 octets en entrée et 64 octets en sortie,
+  sur des endpoints interrupt (16 ms).
+- Sous Linux, le noyau le prend avec `hid-generic` et crée un nœud
+  `/dev/hidrawN`. La règle udev de ce dépôt (`70-mirror.rules`) en donne
+  l'accès à l'utilisateur connecté.
+- Puces internes, d'après un fil du forum Arduino de 2011 basé sur une photo
+  floue (**hypothèse**) : NXP LPC2141 (ARM7) et NXP MFRC523 (lecteur
+  13,56 MHz, ISO 14443 A et B).
+- **Vérifié** : il lit les Ztamps (identifiant de 8 octets, `d002…`) et
+  différentes cartes sans contact à identifiant de 4 octets. Il peut lire
+  plusieurs puces à la fois.
+
+## Format des trames
+
+Les trames font 64 octets. Le périphérique n'utilise pas d'identifiant de
+report : en écriture sur hidraw, on préfixe donc la trame d'un octet `0x00`.
+
+| Octet | Contenu |
+|---|---|
+| 0 | type : `01` appareil, `02` puce, `03` chorégraphie, `04` firmware, `ff` statut |
+| 1 | commande |
+| 2–3 | identifiant de message. mirware l'écrit en gros-boutiste, et l'appareil le renvoie tel quel dans sa réponse. |
+| 4 | longueur des données |
+| 5… | données |
+
+## Événements spontanés (vérifié)
+
+| Trame | Sens |
+|---|---|
+| `01 04` | posé à l'endroit |
+| `01 05` | retourné face contre la table |
+| `02 01` + identifiant | puce posée |
+| `02 02` + identifiant | puce retirée |
+
+mirlite et notre premier script inversaient le sens de `01 04` et `01 05`. Le
+sens donné ici a été vérifié.
+
+## Réponses de statut (vérifié et code)
+
+| Trame | Sens |
+|---|---|
+| `ff 01` | **OK**, accusé de réception. mirlite l'appelait à tort « paramètres invalides ». |
+| `ff 02` | commande inconnue (mirlite) |
+| `ff 32` | plus de place pour la chorégraphie (code) |
+| `ff 33` | chorégraphie non définie (vérifié et code) |
+| `ff c8` | traité par mirware dans le chemin des accusés de réception, sens inconnu |
+
+## Commandes
+
+| Commande | Données | Réponse | Sens | Statut |
+|---|---|---|---|---|
+| `01 01` | – | `01 02` + 4 octets | Identifiant. Notre appareil renvoie `ff ff f4 83`, soit le numéro de série USB `384FFFFF` avec les quartets inversés. | vérifié |
+| `01 03` | – | `01 04` ou `01 05` | orientation | vérifié |
+| `03 01` | emplacement(2) `00 00` taille(2) + ≤ 53 octets | `ff 01` | début d'envoi d'une chorégraphie | vérifié |
+| `03 02` | ≤ 59 octets | `ff 01` | suite des données de la chorégraphie | vérifié |
+| `03 03` | – | `ff 01` | remet les chorégraphies d'origine et **rend le mode normal** | vérifié |
+| `03 04` | emplacement(2) `00 00` `00 00` | `ff 01` ou `ff 33` | jouer un emplacement | vérifié |
+| `03 07` | – | `03 08` + 4 octets | état des chorégraphies (voir plus bas) | vérifié |
+| `04 04` | – | `04 05` + 6 octets | version de l'application. Notre appareil renvoie `00 0f 00 4f 03 32`. | vérifié |
+| `04 06` | – | `04 07` + 6 octets | version du bootloader. Notre appareil renvoie `00 0a 00 4b 02 ee`. | vérifié |
+| `04 08` | – | | **effacer l'application** (mise à jour du firmware) | code, ⛔ |
+| `04 09` | 2 octets | | début d'envoi du firmware | code, ⛔ |
+| `04 0a` | ≤ 59 octets | | données du firmware | code, ⛔ |
+| `04 0b` | – | | fin de l'envoi du firmware | code, ⛔ |
+
+Les commandes `04 08` à `04 0b` peuvent laisser l'appareil sans programme. Le
+firmware n'a jamais été publié : mirware le téléchargeait depuis les serveurs
+de Violet, qui n'existent plus. `mirror.py` refuse de les envoyer.
+
+Le décodage des numéros de version reste incertain.
+
+## État des chorégraphies (`03 08`)
+
+Quatre octets de données : `MM xx HH HH`.
+
+- `MM` est le **mode**. Il vaut `04` en fonctionnement normal, et `02` ou `03`
+  après qu'on a joué une chorégraphie depuis l'ordinateur (vérifié).
+- `xx` vaut `64` en mode normal. Après une chorégraphie, il prend une autre
+  valeur qui reste fixe (`63`, `bd`, `c1`…). Sens inconnu.
+- `HH HH` est probablement la mémoire libre du lecteur de chorégraphies. Elle
+  vaut `00 fc` au repos et baisse pendant les réactions de l'appareil (`e8`,
+  `ac`, `64`, `04`…), puis remonte (**hypothèse**).
+
+⚠️ **Interroger l'état en continu perturbe la lecture des puces** (vérifié) :
+pendant qu'on lui envoie `03 07` chaque seconde, il signale certains retraits
+en retard ou plus du tout. Ne sonder que pour un diagnostic court.
+
+## Emplacements de chorégraphie
+
+- Au démarrage, les emplacements 0 à 6 et 9 existent. Les emplacements 7, 8 et
+  10 à 15 répondent « non définie » (vérifié). Les emplacements 16 et plus
+  n'ont pas été testés.
+- Ses réactions habituelles (puce posée, retournement…) sont elles-mêmes des
+  chorégraphies (hypothèse, d'après la mémoire qui baisse pendant chaque
+  réaction).
+- **L'emplacement 12** est celui que mirware utilisait pour les chorégraphies
+  envoyées par l'ordinateur (code). Il ne jouait jamais les autres
+  emplacements directement.
+- Jouer un emplacement d'origine (0 ou 1) avec `03 04` ne montre rien et
+  bloque ses réactions jusqu'au rebranchement. `03 03` ne l'en a pas sorti
+  lors de notre essai (vérifié).
+
+## Envoyer et jouer une chorégraphie (vérifié)
+
+C'est la séquence de mirware :
+
+1. `03 01` : emplacement `00 0c`, `00 00`, taille totale sur 2 octets, puis les
+   53 premiers octets. Attendre `ff 01`.
+2. `03 02` : la suite, par paquets de 59 octets, en attendant `ff 01` après
+   chacun.
+3. `03 04 00 0c 00 00 00 00` : jouer. L'appareil répond `ff 01` et joue la
+   chorégraphie.
+4. Ensuite, l'appareil reste en mode `02` ou `03` : ses réactions habituelles
+   sont suspendues, et rejouer l'emplacement 12 ne fait plus rien. **`03 03` le
+   ramène au mode `04`**, avec ses réactions d'origine.
+
+Le rebranchement remet aussi tout à la normale.
+
+## Format d'une chorégraphie (partiellement vérifié)
+
+Le mir:ror accepte le format de chorégraphie du Nabaztag, tel que l'écrit
+[OpenJabNab](https://github.com/OpenJabNab/OpenJabNab/blob/master/server/lib/choregraphy.cpp).
+Une chorégraphie est une suite d'instructions de la forme
+`[délai] [code] [arguments]`. Le délai se compte en pas de tempo depuis
+l'instruction précédente.
+
+| Code | Arguments | Sens | Statut |
+|---|---|---|---|
+| `01` | t | tempo : un pas dure t × 10 ms | vérifié (accepté) |
+| `07` | led r g b `00 00` | couleur d'une LED | vérifié |
+| `08` | … | moteur des oreilles sur le Nabaztag, sans objet ici | – |
+
+- L'en-tête Nabaztag de 4 octets (longueur, gros-boutiste) et les 4 octets
+  nuls de fin sont acceptés, mais **pas nécessaires** : la chorégraphie joue
+  aussi sans.
+- Nous avons adressé les LED 0 à 4 sans savoir lesquelles existent
+  physiquement.
+- Un bruit sort du haut-parleur au début de chaque chorégraphie de couleurs.
+  Il dure plus longtemps sans l'en-tête. Piste : l'appel de courant des LED à
+  pleine intensité. À vérifier.
+- Les instructions de son sont inconnues.
+
+## Historique
+
+- Lancé par Violet (le fabricant du Nabaztag) et commercialisé en septembre
+  2008. Il fonctionnait avec le logiciel « mirware », qui dépendait des
+  serveurs de Violet.
+- Violet a fait faillite en 2009, Mindscape l'a repris, puis Aldebaran en
+  2011. Les serveurs sont fermés.
+- Les installeurs de mirware pour Linux et Windows sont archivés sur la
+  Wayback Machine (`my.violet.net/mirror/download_mirware?application=linux`
+  et `?application=windows`, captures du 19 décembre 2008). Ils ne contiennent
+  ni firmware ni chorégraphie.
+
+## Problèmes ouverts
+
+- **Gels spontanés.** Par moments, l'appareil cesse de réagir aux puces, puis
+  se « dégèle » tout seul, même quand l'ordinateur ne lui envoie rien. Pendant
+  ce temps, il reste en mode `04`. Une fois, il a aussi semblé redémarrer, sans
+  déconnexion USB. Piste : une alimentation insuffisante. Il demande 500 mA et
+  il était branché derrière trois niveaux de concentrateurs USB. Le bruit du
+  haut-parleur quand les LED s'allument à fond va dans le même sens. Le test à
+  faire est de le brancher directement sur l'ordinateur.
