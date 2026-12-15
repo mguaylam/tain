@@ -107,10 +107,10 @@ def decrire(r):
 
 
 def version(d):
-    """Décodage incertain (repris de mirlite) : on affiche aussi les octets bruts."""
+    """Trois entiers de 16 bits, en gros-boutiste."""
     if len(d) < 6:
         return d.hex(" ")
-    return f"{d.hex(' ')}  (≈ {d[0] << 8 | d[1]}.{d[2] << 8 | d[3]}.{d[4] << 8 | d[5]})"
+    return f"{d.hex(' ')}  ({d[0] << 8 | d[1]}.{d[2] << 8 | d[3]}.{d[4] << 8 | d[5]})"
 
 
 def chore_couleur(rgb, leds, duree_s, pas_ms):

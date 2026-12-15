@@ -74,7 +74,10 @@ sens donné ici a été vérifié.
 | `03 02` | ≤ 59 octets | `ff 01` | suite des données de la chorégraphie | vérifié |
 | `03 03` | – | `ff 01` | remet les chorégraphies d'origine et **rend le mode normal** | vérifié |
 | `03 04` | emplacement(2) `00 00` `00 00` | `ff 01` ou `ff 33` | jouer un emplacement | vérifié |
+| `03 05` | `00 96` | `ff 02` | commande inconnue pour ce firmware | vérifié |
+| `03 06` | `00 96` ou `32` | `ff 01` | acceptée, effet inconnu. Ce n'est pas le volume : aucun changement audible ni dans `03 08`. | vérifié |
 | `03 07` | – | `03 08` + 4 octets | état des chorégraphies (voir plus bas) | vérifié |
+| `04 01` | – | | « UsbUpdate » dans ref-lect et libmirror. Chez nomzit, l'appareil bloqué répondait `04 01` à tout. | source, ⛔ |
 | `04 04` | – | `04 05` + 6 octets | version de l'application. Notre appareil renvoie `00 0f 00 4f 03 32`. | vérifié |
 | `04 06` | – | `04 07` + 6 octets | version du bootloader. Notre appareil renvoie `00 0a 00 4b 02 ee`. | vérifié |
 | `04 08` | – | | **effacer l'application** (mise à jour du firmware) | code, ⛔ |
@@ -82,7 +85,7 @@ sens donné ici a été vérifié.
 | `04 0a` | ≤ 59 octets | | données du firmware | code, ⛔ |
 | `04 0b` | – | | fin de l'envoi du firmware | code, ⛔ |
 
-Les commandes `04 08` à `04 0b` peuvent laisser l'appareil sans programme. Le
+Les commandes `04 01` et `04 08` à `04 0b` peuvent laisser l'appareil sans programme. Le
 firmware n'a jamais été publié : mirware le téléchargeait depuis les serveurs
 de Violet, qui n'existent plus. `mirror.py` refuse de les envoyer.
 
@@ -90,9 +93,6 @@ Les versions tiennent sur trois entiers de 16 bits, en gros-boutiste. Par
 exemple, `00 0f 00 4f 03 32` se lit 0.15.79.818. La capture de l'outil d'usine
 le confirme : elle affiche `000E004E0331` comme version 0.14.78.817.
 Notre appareil a l'application 0.15.79.818 et le bootloader 0.10.75.750.
-
-| `03 05` | `00 96` | `ff 02` | commande inconnue pour ce firmware | vérifié |
-| `03 06` | `00 96` ou `32` | `ff 01` | acceptée, effet inconnu. Ce n'est pas le volume : aucun changement audible ni dans `03 08`. | vérifié |
 
 ## L'outil de test d'usine
 
@@ -107,7 +107,11 @@ Elle montre ses fonctions de chorégraphie :
 - **Play Choreo** (`id`, `bank`) : c'est `03 04`.
 - **Reset all Choreos** : c'est `03 03`.
 - **Set Volume** (`vol`, 150 dans l'exemple) : nous n'avons pas trouvé la
-  commande. `03 05` est inconnue, et `03 06` ne change pas le volume.
+  commande. `03 05` est inconnue, et `03 06` ne change pas le volume. Dans
+  mirware, `ChoreographyHandlerC::NotifySuccess` prévoit encore le résultat
+  d'un réglage de volume (opération 4, `setVolumeResult`), mais aucune
+  fonction n'envoie la commande : seules `03 01` à `03 04` et `03 07` partent
+  (code).
 - **Get Choreo Info** (`vol`, `heap`) : c'est `03 07`.
 - « Magic Playback » et « Start Test » : sens et commandes inconnus.
 
@@ -161,6 +165,9 @@ C'est la séquence de mirware :
 
 Le rebranchement remet aussi tout à la normale.
 
+Toutes nos commandes ont utilisé la **banque 0**. Les autres banques n'ont
+jamais été essayées.
+
 ## Format d'une chorégraphie (partiellement vérifié)
 
 Le mir:ror accepte le format de chorégraphie du Nabaztag, tel que l'écrit
@@ -209,7 +216,6 @@ fonctionnent séparément sur chacun.
 
 Au retour en mode normal (`03 03`), l'anneau s'allume en blanc : c'est sa
 réaction d'origine.
-- Les instructions de son sont inconnues.
 
 ## Ce que faisait la plateforme Violet
 
@@ -271,5 +277,8 @@ On y apprend :
   ce temps, il reste en mode `04`. Une fois, il a aussi semblé redémarrer, sans
   déconnexion USB. Piste : une alimentation insuffisante. Il demande 500 mA et
   il était branché derrière trois niveaux de concentrateurs USB. Le bruit du
-  haut-parleur quand les LED s'allument à fond va dans le même sens. Le test à
-  faire est de le brancher directement sur l'ordinateur.
+  haut-parleur quand les LED s'allument à fond va dans le même sens. Branché
+  directement sur l'ordinateur, il a encore gelé : le test n'est pas
+  concluant.
+- **Ce n'est pas un accusé de réception manquant.** mirware n'en envoie jamais
+  pour les puces ni pour les retournements (code).
