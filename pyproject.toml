@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Python library for the Violet mir:ror RFID reader on Linux"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Michaël Guay-Lambert" }]
 dependencies = []
 keywords = ["mir:ror", "Violet", "Nabaztag", "RFID", "hidraw"]
 classifiers = [
@@ -15,6 +18,9 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
 ]
+
+[project.urls]
+Source = "https://github.com/mguaylam/tain"
 
 [project.scripts]
 tain = "tain.cli:main"

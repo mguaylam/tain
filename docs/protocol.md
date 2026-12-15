@@ -264,7 +264,7 @@ hypothesis). On Linux, the kernel only collects a HID device's reports while a
 program has it open. The rest of the time, the mir:ror's events have nowhere to
 go, and it apparently gets stuck waiting to send them.
 
-- With `tain ecoute` running, it handled 12 events in a row (tags and flips)
+- With `tain listen` running, it handled 12 events in a row (tags and flips)
   without freezing. It does not freeze either while connected to the web page.
 - With no program listening, it froze after some use. Opening it then released a
   waiting event within the same second. This was seen twice.
@@ -276,7 +276,7 @@ go, and it apparently gets stuck waiting to send them.
 - mirware kept a thread reading all the time (`MirrorDeviceC::StartReadThread`,
   code).
 
-So **keep the device open while using it**: with `tain ecoute`, or the
+So **keep the device open while using it**: with `tain listen`, or the
 [web page](https://mguaylam.github.io/tain/) while connected.
 
 Still unexplained:

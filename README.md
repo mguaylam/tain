@@ -53,22 +53,20 @@ uv tool install git+https://github.com/mguaylam/tain   # the command
 
 ## The library
 
-Names are in French: `couleur` is colour, `attendre` wait, `jouer` play.
-
 ```python
-from tain import Choregraphie, Miroir, PucePosee
+from tain import Choreography, Mirror, TagPlaced
 
-with Miroir() as miroir:
-    miroir.jouer(
-        Choregraphie()
-        .couleur("rouge", led=1).attendre(0.5)   # red, then wait
-        .couleur("vert", led=2).attendre(0.5)    # green
-        .couleur("bleu", led=3).attendre(1)      # blue
-        .eteindre()                              # off
+with Mirror() as mirror:
+    mirror.play(
+        Choreography()
+        .color("red", led=1).wait(0.5)
+        .color("green", led=2).wait(0.5)
+        .color("blue", led=3).wait(1)
+        .off()
     )
-    for evenement in miroir.evenements():
-        if isinstance(evenement, PucePosee):     # a tag was placed
-            print("Hello", evenement.puce)
+    for event in mirror.events():
+        if isinstance(event, TagPlaced):
+            print("Hello", event.tag)
 ```
 
 See [docs/library.md](docs/library.md) for the full guide.
@@ -78,18 +76,18 @@ See [docs/library.md](docs/library.md) for the full guide.
 The library comes with a small command, handy for trying things out.
 
 ```sh
-tain info                                # serial number, versions, orientation
-tain ecoute                              # listen for tags and flips, Ctrl-C to quit
-tain couleur vert                        # the whole ring in green for 2 s
-tain couleur ff8000 --led 1,3 --duree 5  # two thirds in orange for 5 s
-tain chore dance.chor --duree 10         # play a Nabaztag choreography
-tain normal                              # restore its built-in reactions
+tain info                                  # serial number, versions, orientation
+tain listen                                # show tags and flips, Ctrl-C to quit
+tain color green                           # the whole ring for 2 s
+tain color ff8000 --led 1,3 --duration 5   # two thirds in orange for 5 s
+tain play dance.chor --duration 10         # play a Nabaztag choreography
+tain normal                                # give it its original reactions back
 ```
 
-To react to tags from a script, `tain ecoute --json` prints one object per line:
+To react to tags from a script, `tain listen --json` prints one object per line:
 
 ```json
-{"heure": "2026-12-14T17:09:00-05:00", "type": "puce_posee", "puce": "d0021a053b4546d1"}
+{"time": "2026-12-15T01:10:20-05:00", "type": "tag_placed", "tag": "d0021a053b4546d1"}
 ```
 
 ## The ring
@@ -101,7 +99,7 @@ To react to tags from a script, `tain ecoute --json` prints one object per line:
 The diagram shows the colours set by this test:
 
 ```python
-Choregraphie().couleur("rouge", led=1).couleur("vert", led=2).couleur("bleu", led=3)
+Choreography().color("red", led=1).color("green", led=2).color("blue", led=3)
 ```
 
 ## Play with it in the browser
@@ -114,7 +112,7 @@ you don't.
 ## Good to know
 
 - **It freezes when no program is listening to it.** Keep
-  your program reading `evenements()`, or `tain ecoute` running. Replugging it has
+  your program reading `events()`, or `tain listen` running. Replugging it has
   always fixed it. [More about this](docs/protocol.md#why-it-freezes).
 - **tain never touches the firmware.** Of all the commands in interface `04`, it
   only sends the two that read versions: someone else's mir:ror was bricked by
@@ -128,6 +126,10 @@ node --test tests/*.mjs                                # web page
 ```
 
 The tests use a fake mir:ror, so no device is needed.
+
+## License
+
+[MIT](LICENSE).
 
 <sub>Independent project, not affiliated with Violet or its successors. “mir:ror”
 and “Nabaztag” belong to their respective owners.</sub>

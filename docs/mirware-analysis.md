@@ -22,11 +22,11 @@ its symbols:
 
 ```sh
 objdump -d -C --no-show-raw-insn libMirrorCoreLib.so.1.0.0 > core.asm
-outils/fonction.sh core.asm 'ChoreographyHandlerC::SendPlayChoreoReport'
-outils/annote.py libMirrorCoreLib.so.1.0.0 core.asm 'MirrorDeviceC::ProcessErrorMessage'
+tools/function.sh core.asm 'ChoreographyHandlerC::SendPlayChoreoReport'
+tools/annotate.py libMirrorCoreLib.so.1.0.0 core.asm 'MirrorDeviceC::ProcessErrorMessage'
 ```
 
-`fonction.sh` prints one function; `annote.py` adds the strings it refers to.
+`function.sh` prints one function; `annotate.py` adds the strings it refers to.
 
 | Class | Role |
 |---|---|
