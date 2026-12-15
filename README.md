@@ -49,6 +49,19 @@ sudo udevadm control --reload && sudo udevadm trigger
 uv tool install .
 ```
 
+## The web page
+
+`web/` is a page that talks to the mir:ror straight from the browser, through
+WebHID: paint the ring, play little shows, and give each tag a name and its own
+tune. It needs Chrome, Chromium or Edge on a computer, and the udev rule above on
+Linux. Without a mir:ror, it can pretend to have one.
+
+```sh
+python3 -m http.server -d web 8765
+```
+
+Then open <http://localhost:8765>.
+
 ## The command
 
 Command and function names are in French.
@@ -102,8 +115,9 @@ Choregraphie().couleur("rouge", led=1).couleur("vert", led=2).couleur("bleu", le
 
 ## Good to know
 
-- **It sometimes freezes**, apparently when a command reaches it during one of
-  its reactions. Replugging it has always fixed it.
+- **It freezes when nothing is listening to it**, or so it seems. Keep
+  `tain ecoute` running, or the web page connected. Replugging it has always fixed
+  it. [More about this](docs/protocol.md#why-it-freezes).
 - **tain never touches the firmware.** Of all the commands in interface `04`, it
   only sends the two that read versions: someone else's mir:ror was bricked by
   trying the others.
@@ -111,7 +125,8 @@ Choregraphie().couleur("rouge", led=1).couleur("vert", led=2).couleur("bleu", le
 ## Development
 
 ```sh
-PYTHONPATH=src python3 -m unittest discover -s tests
+PYTHONPATH=src python3 -m unittest discover -s tests   # Python library
+node --test tests/*.mjs                                # web page
 ```
 
 The tests use a fake mir:ror, so no device is needed.

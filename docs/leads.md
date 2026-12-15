@@ -19,10 +19,34 @@
 3. **`03 06` without parameters.** Phil (nomzit) heard “chirps” while exploring
    interface `03`.
 4. **The palette (`0e`) and fades**, for richer animations.
-5. **The cause of the freezes.**
+5. **Confirm the cause of the freezes** (see
+   [protocol.md](protocol.md#why-it-freezes)). Experiment: with no program
+   listening, place a tag a few times until it stops reacting, then run
+   `tain ecoute`. The waiting events should arrive at once. If so, a small
+   background service would fix it, or the kernel option
+   `usbhid.quirks=0x1da8:0x1301:0x400` (`HID_QUIRK_ALWAYS_POLL`, not tried),
+   which makes Linux read it all the time.
 6. **Lighting a colour when a tag is placed.** This is the most natural use, but
-   the command would arrive during its built-in reaction, just when it seems to
-   freeze. To try with a delay. Lead 1 would avoid the problem.
+   the command would arrive during its built-in reaction. To try with a delay.
+
+## Connecting it to an ESP32
+
+It looks possible, but has not been tried. The mir:ror needs a USB **host**, so:
+
+- **Board**: an ESP32-S3, ESP32-S2 or ESP32-P4. The original ESP32, the C3 and
+  the C6 cannot act as a USB host.
+- **Software**: Espressif's
+  [`usb_host_hid`](https://components.espressif.com/components/espressif/usb_host_hid)
+  component for ESP-IDF. The mir:ror is a full-speed HID device with 64-byte
+  reports, which fits.
+- **Power**: it requests 500 mA at 5 V. Many boards do not supply 5 V on their USB
+  host port, so it may have to be wired separately.
+- **To check**: that component sends reports through the control endpoint
+  (`SET_REPORT`), while Linux uses the mir:ror's OUT endpoint. Reading tags does
+  not depend on it, but lighting the ring does.
+
+An ESP32 would listen all the time, which should avoid the freezes, and could
+send tags to Home Assistant over Wi-Fi without any computer.
 
 ## The firmware
 
