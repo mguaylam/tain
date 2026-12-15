@@ -1,4 +1,4 @@
-"""Les trames du mir:ror. Aucun accès à l'appareil ici. Voir docs/protocole.md."""
+"""Les trames du mir:ror. Aucun accès à l'appareil ici. Voir docs/protocol.md."""
 
 from dataclasses import dataclass
 
