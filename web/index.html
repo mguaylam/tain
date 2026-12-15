@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tain mir:ror playground</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paint the ring of a Violet mir:ror and read its tags from your browser.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><img src="icon.svg" alt="" width="36" height="36">tain</h1>
+  <p id="status" role="status">Not connected</p>
+  <button id="connect" class="main">Connect a mir:ror</button>
+  <button id="disconnect" hidden>Disconnect</button>
+</header>
+
+<main>
+  <section id="stage" aria-label="The mir:ror, seen from above">
+    <svg id="mirror" viewBox="0 0 400 420" role="group" aria-label="Ring lights">
+      <defs>
+        <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfafc"/><stop offset="1" stop-color="#a9a2c6"/></linearGradient>
+        <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57506a"/><stop offset="1" stop-color="#342d42"/></linearGradient>
+        <clipPath id="disc"><circle cx="200" cy="222" r="92"/></clipPath>
+      </defs>
+      <path d="M200 -10V60" stroke="#8d86a0" stroke-width="12"/>
+      <ellipse cx="200" cy="240" rx="178" ry="174" fill="#0b0812" opacity=".45"/>
+      <circle cx="200" cy="222" r="176" fill="url(#shell)"/>
+      <g id="glow" fill="none" stroke-width="44" stroke-linecap="round" filter="url(#blur)"></g>
+      <g id="arcs" fill="none" stroke-width="32" stroke-linecap="round"></g>
+      <g id="centre" tabindex="0" role="button" aria-label="Paint the whole ring">
+        <circle cx="200" cy="222" r="92" fill="url(#glass)"/>
+        <g clip-path="url(#disc)" fill="#fff" opacity=".6"><path d="M92 290 240 110h52L130 330H92z"/><path d="M190 330 320 160v28L214 330z"/></g>
+        <text id="big" x="200" y="222"></text>
+        <text id="small" x="200" y="248"></text>
+      </g>
+    </svg>
+    <p id="hint">Pick a colour, then click a third of the ring. Click the centre to paint it all.</p>
+  </section>
+
+  <section id="panel" aria-label="Controls">
+    <h2>Paint the ring</h2>
+    <div id="swatches" role="radiogroup" aria-label="Colour"></div>
+    <label class="row" for="seconds">Show it for <output id="shown">4 s</output>
+      <input id="seconds" type="range" min="1" max="20" value="4"></label>
+    <div class="buttons">
+      <button id="play" class="main">Send to the mir:ror</button>
+      <button id="stop" hidden>Stop</button>
+    </div>
+
+    <h2>Little shows</h2>
+    <div id="shows" class="buttons"></div>
+
+    <div id="pretend" hidden>
+      <h2>Pretend mir:ror</h2>
+      <div class="buttons">
+        <button id="fake-tag">Place a tag</button>
+        <button id="fake-flip">Flip it over</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="tags-band">
+  <div id="tags-head">
+    <h2>Tags</h2>
+    <label for="tunes"><input id="tunes" type="checkbox" checked> Play each tag's tune on this computer</label>
+  </div>
+  <p id="empty">Place a tag on the mir:ror: it gets its own colour and its own little tune, and you can give it a name.</p>
+  <ul id="tags"></ul>
+</section>
+
+<footer>
+  <p id="support" hidden>This browser cannot talk to USB devices. Use Chrome, Chromium or Edge on a computer, or try the pretend mir:ror.</p>
+  <p><button id="demo" class="link">Try it without a mir:ror</button></p>
+  <p>On Linux, install the <a href="https://github.com/mguaylam/tain#installation">udev rule</a> first. The mir:ror seems to freeze when nothing is listening to it: keep this page connected, and replug it if it stops reacting. Nothing leaves your browser, tag names included, and this page never touches the firmware.</p>
+  <p>Independent project, not affiliated with Violet or its successors.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

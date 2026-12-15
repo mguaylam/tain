@@ -257,18 +257,33 @@ It shows that:
 - Violet went bankrupt in 2009 and was taken over by Mindscape, then by Aldebaran
   in 2011. The servers are closed.
 
-## Open problems
+## Why it freezes
 
-- **Freezes during reactions.** Freezes seem to happen when the computer sends a
-  command, even a simple state request, while the device is playing one of its
-  reactions (tag placed, flip). Hypothesis: its choreography player gets stuck.
-  Flipping it or sending `03 03` sometimes releases it; replugging it always has.
-  Rule of thumb: send nothing while it is reacting.
-- **Spontaneous freezes.** At times the device stops reacting to tags, then
-  recovers by itself, even when the computer sends nothing. **USB keeps working
-  during a freeze**: the device still answers `03 07`, reports mode `04` and shows
-  its memory as free (verified), so the state does not reveal the freeze. Once, it
-  also seemed to restart without disconnecting from USB.
-- **Power supply?** It requests 500 mA and was connected through three levels of
-  USB hubs. The speaker noise when the LEDs light up fully points the same way.
-  It also froze when connected directly to the computer, so this is inconclusive.
+**It seems to freeze when no program is listening to it** (hypothesis, strongly
+supported). On Linux, the kernel only collects a HID device's reports while a
+program has it open. The rest of the time, the mir:ror's events have nowhere to
+go, and it apparently gets stuck waiting to send them.
+
+- With `tain ecoute` running, it handled 12 events in a row (tags and flips)
+  without freezing. It does not freeze either while connected to the web page.
+- On a frozen device, two events arrived in the very second it was opened, as if
+  they had been waiting.
+- Several times it “woke up” when a program opened it, and froze after a program
+  closed it. A typical case: it reacts to the first flip, but not to the next one.
+- USB itself keeps working during a freeze: the device still answers `03 07`,
+  reports mode `04` and shows its memory as free. The state does not reveal the
+  freeze (verified).
+- mirware kept a thread reading all the time (`MirrorDeviceC::StartReadThread`,
+  code).
+
+So **keep the device open while using it**: with `tain ecoute`, or the
+[web page](../web/) while connected.
+
+Still unexplained:
+
+- It once seemed to restart without disconnecting from USB.
+- Playing original slots 0 or 1 blocks its reactions until it is replugged.
+- Sending a command during one of its reactions was our first suspect. It may
+  have been a coincidence, but the web page still waits 2 s to be safe.
+- It requests 500 mA and froze both behind three USB hubs and when connected
+  directly, so the power supply is probably not the cause.
