@@ -36,7 +36,8 @@ This is an early version, written in Python (3.11 or later) with no dependencies
 
 ## Installation
 
-**1. Grant access to the device**, then replug the mir:ror:
+**1. Grant access to the device** with [70-mirror.rules](70-mirror.rules), then replug
+the mir:ror:
 
 ```sh
 sudo cp 70-mirror.rules /etc/udev/rules.d/
