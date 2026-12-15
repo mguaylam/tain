@@ -89,9 +89,9 @@ Les commandes `04 01` et `04 08` à `04 0b` peuvent laisser l'appareil sans prog
 firmware n'a jamais été publié : mirware le téléchargeait depuis les serveurs
 de Violet, qui n'existent plus. `mirror.py` refuse de les envoyer.
 
-Les versions tiennent sur trois entiers de 16 bits, en gros-boutiste. Par
-exemple, `00 0f 00 4f 03 32` se lit 0.15.79.818. La capture de l'outil d'usine
-le confirme : elle affiche `000E004E0331` comme version 0.14.78.817.
+Les versions tiennent sur trois entiers de 16 bits, en gros-boutiste, que
+l'outil d'usine affiche avec un `0.` devant : sa capture montre `000E004E0331`
+comme version 0.14.78.817. `00 0f 00 4f 03 32` se lit donc 0.15.79.818.
 Notre appareil a l'application 0.15.79.818 et le bootloader 0.10.75.750.
 
 ## L'outil de test d'usine
