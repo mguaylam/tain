@@ -62,8 +62,8 @@ still froze, then woke up by itself. Inconclusive.
 | `tain info` | correct serial number, versions and orientation; normal mode |
 | Red on LED 1, green on LED 2, blue on LED 3, all at once | the three colours, each on its own third. Cable at the back: red next to the cable, green on the right. |
 | Back to normal, twice | mode `04` |
-| `tain ecoute` for 60 s, on a device that had already frozen, through three levels of hubs | one removal and one placement of the same Ztamp within the first second, then nothing |
+| `tain listen` for 60 s, on a device that had already frozen, through three levels of hubs | one removal and one placement of the same Ztamp within the first second, then nothing |
 | One state request right after that | answered normally: `04 64 00 fc` |
-| Replugged, then `tain ecoute` left running while placing and flipping | 12 events in a row, no freeze |
+| Replugged, then `tain listen` left running while placing and flipping | 12 events in a row, no freeze |
 | Connect it to the web page in Chromium | it does not freeze while the page is connected. Painting and the little shows work. |
-| Use it with no program listening | it freezes. Opened with `tain ecoute`, it immediately sends a waiting event (a tag removal). |
+| Use it with no program listening | it freezes. Opened with `tain listen`, it immediately sends a waiting event (a tag removal). |
