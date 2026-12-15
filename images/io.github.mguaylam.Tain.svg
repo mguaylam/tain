@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <title>tain</title>
+ <defs>
+  <linearGradient id="bord" x1="6" x2="122" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#3d3846"/><stop offset=".08" stop-color="#5e5c64"/><stop offset=".16" stop-color="#241f31"/>
+   <stop offset=".84" stop-color="#241f31"/><stop offset=".92" stop-color="#5e5c64"/><stop offset="1" stop-color="#3d3846"/>
+  </linearGradient>
+  <linearGradient id="glace" x1="44" x2="84" y1="34" y2="90" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#f6f5f4"/><stop offset="1" stop-color="#b5b0d0"/>
+  </linearGradient>
+  <clipPath id="rond"><circle cx="64" cy="62" r="31"/></clipPath>
+ </defs>
+ <circle cx="64" cy="66" r="58" fill="url(#bord)"/>
+ <circle cx="64" cy="62" r="58" fill="#3d3846"/>
+ <g fill="none" stroke-width="10" stroke-linecap="round">
+  <path d="M97.58 91.19A44.5 44.5 0 0 1 30.42 91.19" stroke="#dc8add"/>
+  <path d="M21.92 76.49A44.5 44.5 0 0 1 55.51 18.32" stroke="#9141ac"/>
+  <path d="M72.49 18.32A44.5 44.5 0 0 1 106.08 76.49" stroke="#62a0ea"/>
+ </g>
+ <circle cx="64" cy="62" r="31" fill="url(#glace)"/>
+ <g clip-path="url(#rond)" fill="#fff">
+  <path d="M28 84 78 26h17L45 100H28z" opacity=".75"/>
+  <path d="M60 100 104 44v9L68 100z" opacity=".6"/>
+ </g>
+</svg>
