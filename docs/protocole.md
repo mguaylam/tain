@@ -206,13 +206,18 @@ et les mesures après lui sont faussées par la mémoire restée à 0.
 L'anneau est fait de trois segments RGB. Le rouge, le vert et le bleu
 fonctionnent séparément sur chacun.
 
-| LED | Effet |
-|---|---|
-| 0 | tout l'anneau à la fois |
-| 1 | le tiers près du câble |
-| 2 | le deuxième tiers |
-| 3 | le troisième tiers |
-| 4 et plus | rien de visible |
+![Les LED de l'anneau, vues du dessus, câble vers l'arrière](../images/leds.svg)
+
+| LED | Effet | Position, câble vers l'arrière |
+|---|---|---|
+| 0 | tout l'anneau à la fois | – |
+| 1 | le tiers près du câble | à l'arrière |
+| 2 | le deuxième tiers | à droite |
+| 3 | le troisième tiers | à gauche |
+| 4 | rien de visible | – |
+
+Vu du dessus, les tiers se suivent donc dans le sens horaire à partir du câble.
+Les trois peuvent avoir chacun leur couleur en même temps.
 
 Au retour en mode normal (`03 03`), l'anneau s'allume en blanc : c'est sa
 réaction d'origine.

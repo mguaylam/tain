@@ -90,11 +90,14 @@ Le guide complet est dans [docs/librairie.md](docs/librairie.md).
 ## L'anneau
 
 <p align="center">
-  <img src="images/leds.svg" width="640" alt="La LED 0 commande tout l'anneau, la LED 1 le tiers près du câble, les LED 2 et 3 les deux autres tiers">
+  <img src="images/leds.svg" width="720" alt="Vu du dessus, câble vers l'arrière : la LED 1 est près du câble, la LED 2 à droite, la LED 3 à gauche. La LED 0 commande tout l'anneau.">
 </p>
 
-Le côté exact des tiers 2 et 3 reste à confirmer : ils sont peut-être inversés
-sur ce schéma.
+Les couleurs du schéma sont celles de cet essai :
+
+```python
+Choregraphie().couleur("rouge", led=1).couleur("vert", led=2).couleur("bleu", led=3)
+```
 
 ## À savoir
 

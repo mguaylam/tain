@@ -52,3 +52,11 @@ Le blanc de la fin, sur tout l'anneau, vient du retour à la normale.
 
 Branché directement sur l'ordinateur au lieu de trois niveaux de
 concentrateurs : il a encore gelé, puis s'est réveillé tout seul. Non concluant.
+
+## La librairie tain (15 décembre 2026)
+
+| Essai | Observation |
+|---|---|
+| `tain info` | série, versions et orientation justes, mode normal |
+| Rouge sur la LED 1, vert sur la 2, bleu sur la 3, en même temps | les trois couleurs, chacune sur son tiers. Câble vers l'arrière : rouge au câble, vert à droite. |
+| Retour à la normale, deux fois | mode `04` |

@@ -1,20 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="'Adwaita Sans', Cantarell, Inter, sans-serif">
-<title>Les LED de l'anneau</title>
-<rect width="640" height="340" rx="16" fill="#241f31"/>
-<path d="M180 270V340" stroke="#77767b" stroke-width="10"/>
-<circle cx="180" cy="150" r="128" fill="#3d3846"/>
-<g fill="none" stroke-width="26" stroke-linecap="round">
-<path d="M249.1 216.7A96 96 0 0 1 110.9 216.7" stroke="#dc8add"/>
-<path d="M87.7 176.5A96 96 0 0 1 156.8 56.9" stroke="#9141ac"/>
-<path d="M203.2 56.9A96 96 0 0 1 272.3 176.5" stroke="#62a0ea"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" font-family="'Adwaita Sans', Cantarell, Inter, sans-serif">
+<title>Les LED de l'anneau, vues du dessus, câble vers l'arrière</title>
+<defs>
+ <filter id="halo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter>
+ <linearGradient id="glace" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5e5c64"/><stop offset="1" stop-color="#2d2838"/></linearGradient>
+ <marker id="fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c0bfbc"/></marker>
+</defs>
+<rect width="720" height="410" rx="18" fill="#241f31"/>
+<path d="M200 0V90" stroke="#77767b" stroke-width="10"/>
+<text x="218" y="34" font-size="14" fill="#c0bfbc">câble USB, vers l'arrière</text>
+<circle cx="200" cy="217" r="140" fill="#17131f"/>
+<circle cx="200" cy="212" r="140" fill="#3d3846"/>
+<g fill="none" stroke-width="30" stroke-linecap="round" opacity="0.65" filter="url(#halo)">
+ <path d="M122.5 139.7A106 106 0 0 1 277.5 139.7" stroke="#ed333b"/>
+ <path d="M301.4 181.0A106 106 0 0 1 223.8 315.3" stroke="#33d17a"/>
+ <path d="M176.2 315.3A106 106 0 0 1 98.6 181.0" stroke="#3584e4"/>
 </g>
-<text x="180.0" y="253.0" font-size="20" font-weight="700" text-anchor="middle" fill="#241f31">1</text>
-<text x="96.9" y="109.0" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="263.1" y="109.0" font-size="20" font-weight="700" text-anchor="middle" fill="#241f31">3</text>
-<text x="180" y="162" font-size="34" font-weight="700" text-anchor="middle" fill="#fff">0</text>
-<text x="196" y="318" font-size="14" fill="#c0bfbc">câble USB</text>
-<circle cx="366" cy="84" r="9" fill="#ffffff"/><text x="388" y="86" font-size="17" font-weight="600" fill="#fff">Tout l'anneau</text><text x="388" y="107" font-size="14" fill="#c0bfbc">--led 0, par défaut</text>
-<circle cx="366" cy="142" r="9" fill="#dc8add"/><text x="388" y="144" font-size="17" font-weight="600" fill="#fff">Le tiers près du câble</text><text x="388" y="165" font-size="14" fill="#c0bfbc">--led 1</text>
-<circle cx="366" cy="200" r="9" fill="#9141ac"/><text x="388" y="202" font-size="17" font-weight="600" fill="#fff">Le deuxième tiers</text><text x="388" y="223" font-size="14" fill="#c0bfbc">--led 2</text>
-<circle cx="366" cy="258" r="9" fill="#62a0ea"/><text x="388" y="260" font-size="17" font-weight="600" fill="#fff">Le troisième tiers</text><text x="388" y="281" font-size="14" fill="#c0bfbc">--led 3</text>
+<g fill="none" stroke-width="26" stroke-linecap="round" opacity="1">
+ <path d="M122.5 139.7A106 106 0 0 1 277.5 139.7" stroke="#ed333b"/>
+ <path d="M301.4 181.0A106 106 0 0 1 223.8 315.3" stroke="#33d17a"/>
+ <path d="M176.2 315.3A106 106 0 0 1 98.6 181.0" stroke="#3584e4"/>
+</g>
+<circle cx="200" cy="212" r="76" fill="url(#glace)"/>
+<path d="M147.0 183.8A60 60 0 0 1 253.0 183.8" fill="none" stroke="#c0bfbc" stroke-width="2.5" marker-end="url(#fleche)"/>
+<text x="200" y="225" font-size="36" font-weight="700" text-anchor="middle" fill="#fff">0</text>
+<text x="200" y="248" font-size="13" text-anchor="middle" fill="#c0bfbc">tout l'anneau</text>
+<text x="200.0" y="114.0" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="291.8" y="273.0" font-size="22" font-weight="700" text-anchor="middle" fill="#241f31">2</text>
+<text x="108.2" y="273.0" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="200" y="388" font-size="14" text-anchor="middle" fill="#c0bfbc">▲ toi, devant</text>
+<circle cx="428" cy="92" r="17" fill="#fff"/><text x="428" y="98" font-size="17" font-weight="700" text-anchor="middle" fill="#241f31">0</text><text x="460" y="90" font-size="18" font-weight="600" fill="#fff">Tout l'anneau</text><text x="460" y="111" font-size="14" fill="#c0bfbc">les trois tiers à la fois</text>
+<circle cx="428" cy="158" r="17" fill="#ed333b"/><text x="428" y="164" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">1</text><text x="460" y="156" font-size="18" font-weight="600" fill="#fff">Près du câble</text><text x="460" y="177" font-size="14" fill="#c0bfbc">à l'arrière</text>
+<circle cx="428" cy="224" r="17" fill="#33d17a"/><text x="428" y="230" font-size="17" font-weight="700" text-anchor="middle" fill="#241f31">2</text><text x="460" y="222" font-size="18" font-weight="600" fill="#fff">Deuxième tiers</text><text x="460" y="243" font-size="14" fill="#c0bfbc">à droite</text>
+<circle cx="428" cy="290" r="17" fill="#3584e4"/><text x="428" y="296" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">3</text><text x="460" y="288" font-size="18" font-weight="600" fill="#fff">Troisième tiers</text><text x="460" y="309" font-size="14" fill="#c0bfbc">à gauche</text>
+<text x="411" y="352" font-size="14" fill="#c0bfbc">Vu du dessus, les tiers se suivent</text><text x="411" y="372" font-size="14" fill="#c0bfbc">dans le sens horaire.</text>
 </svg>
