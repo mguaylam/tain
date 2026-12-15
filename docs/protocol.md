@@ -259,15 +259,15 @@ It shows that:
 
 ## Why it freezes
 
-**It seems to freeze when no program is listening to it** (hypothesis, strongly
-supported). On Linux, the kernel only collects a HID device's reports while a
+**It freezes when no program is listening to it** (verified; the explanation is a
+hypothesis). On Linux, the kernel only collects a HID device's reports while a
 program has it open. The rest of the time, the mir:ror's events have nowhere to
 go, and it apparently gets stuck waiting to send them.
 
 - With `tain ecoute` running, it handled 12 events in a row (tags and flips)
   without freezing. It does not freeze either while connected to the web page.
-- On a frozen device, two events arrived in the very second it was opened, as if
-  they had been waiting.
+- With no program listening, it froze after some use. Opening it then released a
+  waiting event within the same second. This was seen twice.
 - Several times it “woke up” when a program opened it, and froze after a program
   closed it. A typical case: it reacts to the first flip, but not to the next one.
 - USB itself keeps working during a freeze: the device still answers `03 07`,
@@ -277,7 +277,7 @@ go, and it apparently gets stuck waiting to send them.
   code).
 
 So **keep the device open while using it**: with `tain ecoute`, or the
-[web page](../web/) while connected.
+[web page](https://mguaylam.github.io/tain/) while connected.
 
 Still unexplained:
 
