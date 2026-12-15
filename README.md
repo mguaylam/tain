@@ -1,56 +1,116 @@
-# mir:ror
+<p align="center">
+  <img src="images/io.github.mguaylam.Tain.svg" width="128" alt="Logo de tain : un miroir entouré de trois arcs de lumière">
+</p>
 
-Faire revivre un lecteur RFID Violet mir:ror (2008) sous Linux.
+<h1 align="center">tain</h1>
 
-## État
+<p align="center">
+  Redonner vie au lecteur RFID <strong>Violet mir:ror</strong> sous Linux,<br>
+  sans le logiciel officiel ni les serveurs disparus.
+</p>
 
-| Fonction | État |
+<p align="center">
+  <a href="docs/librairie.md">Librairie</a> ·
+  <a href="docs/protocole.md">Protocole</a> ·
+  <a href="docs/essais.md">Essais</a> ·
+  <a href="docs/pistes.md">Pistes</a> ·
+  <a href="docs/analyse-mirware.md">Analyse de mirware</a>
+</p>
+
+> Le **tain** est la fine couche de métal derrière une vitre : c'est elle qui en
+> fait un miroir.
+
+## Ce qu'il sait faire
+
+| | |
 |---|---|
-| Lire les puces et les retournements | ✅ |
-| Choisir la couleur de l'anneau, en entier ou par tiers | ✅ |
-| Jouer une chorégraphie `.chor` du Nabaztag (tempo et LED) | ✅ |
-| Remplacer ses réactions d'origine | à essayer |
-| Faire jouer un son, régler le volume | ❌ commande inconnue |
-| Firmware et mise à jour | ❌ introuvable |
+| ✅ | Lire les puces posées et retirées |
+| ✅ | Détecter les retournements |
+| ✅ | Choisir la couleur de l'anneau, en entier ou par tiers |
+| ✅ | Jouer des chorégraphies de lumière au format `.chor` du Nabaztag |
+| 🧪 | Remplacer ses réactions d'origine : [à essayer](docs/pistes.md) |
+| ❌ | Jouer un son, régler le volume : commande inconnue |
+| ❌ | Firmware : jamais publié, à notre connaissance |
 
-## Contenu
-
-Ce dépôt sert à faire revivre un lecteur RFID Violet mir:ror sous Linux, sans
-le logiciel officiel ni les serveurs de Violet, disparus depuis longtemps.
-
-- `mirror.py` : un outil en Python, sans dépendance, pour écouter les puces,
-  interroger l'appareil et lui faire jouer des chorégraphies de lumières.
-- `docs/protocole.md` : tout ce que l'on sait du protocole USB.
-- `docs/essais.md` : le journal des essais, y compris les échecs.
-- `docs/pistes.md` : ce qu'il reste à explorer, et les règles de prudence.
-- `docs/analyse-mirware.md` : où trouver le logiciel officiel et comment l'analyser.
-- `outils/` : deux scripts pour lire le désassemblage de mirware.
-- `70-mirror.rules` : la règle udev qui donne l'accès à l'appareil sans root.
+C'est une première version, en Python (3.11 ou plus récent) et sans dépendance.
 
 ## Installation
+
+**1. Donner accès à l'appareil**, puis rebrancher le mir:ror :
 
 ```sh
 sudo cp 70-mirror.rules /etc/udev/rules.d/
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-Rebranche ensuite le mir:ror.
-
-## Utilisation
+**2. Installer la commande**, depuis le dossier du projet :
 
 ```sh
-./mirror.py ecoute                 # puces posées/retirées, retournements (Ctrl-C pour quitter)
-./mirror.py info                   # identifiant, versions, orientation, état
-./mirror.py couleur ff0000         # tout l'anneau en rouge pendant 2 s, puis retour à la normale
-./mirror.py couleur 00ff00 --led 1 --duree 3   # le tiers près du câble en vert
-./mirror.py normal                 # remettre ses réactions d'origine
-./mirror.py brut 0307              # envoyer une commande brute
+uv tool install .
 ```
 
-`mirror.py` refuse d'envoyer les commandes de mise à jour du firmware.
+## La commande
 
-## Pourquoi Python
+```sh
+tain info                                # numéro de série, versions, orientation
+tain ecoute                              # puces et retournements, Ctrl-C pour quitter
+tain couleur vert                        # tout l'anneau pendant 2 s
+tain couleur ff8000 --led 1,3 --duree 5  # deux tiers en orange pendant 5 s
+tain chore danse.chor --duree 10         # une chorégraphie du Nabaztag
+tain normal                              # lui rendre ses réactions d'origine
+```
 
-Le protocole se résume à des trames de 64 octets, et on explore encore : un
-script sans dépendance ni compilation se modifie entre deux essais. Rust
-deviendra intéressant pour un service permanent, une fois le protocole stable.
+Pour réagir aux puces dans un script, `tain ecoute --json` écrit un objet par
+ligne :
+
+```json
+{"heure": "2026-12-14T17:09:00-05:00", "type": "puce_posee", "puce": "d0021a053b4546d1"}
+```
+
+## La librairie
+
+```python
+from tain import Choregraphie, Miroir, PucePosee
+
+with Miroir() as miroir:
+    miroir.jouer(
+        Choregraphie()
+        .couleur("rouge", led=1).attendre(0.5)
+        .couleur("vert", led=2).attendre(0.5)
+        .couleur("bleu", led=3).attendre(1)
+        .eteindre()
+    )
+    for evenement in miroir.evenements():
+        if isinstance(evenement, PucePosee):
+            print("Bonjour", evenement.puce)
+```
+
+Le guide complet est dans [docs/librairie.md](docs/librairie.md).
+
+## L'anneau
+
+<p align="center">
+  <img src="images/leds.svg" width="640" alt="La LED 0 commande tout l'anneau, la LED 1 le tiers près du câble, les LED 2 et 3 les deux autres tiers">
+</p>
+
+Le côté exact des tiers 2 et 3 reste à confirmer : ils sont peut-être inversés
+sur ce schéma.
+
+## À savoir
+
+- **Il gèle parfois**, surtout si on lui parle pendant une de ses réactions. Le
+  rebrancher règle toujours le problème.
+- **tain ne touche jamais au firmware.** De toutes les commandes de
+  l'interface `04`, il n'envoie que la lecture des versions : un autre mir:ror a
+  été rendu inutilisable en essayant les autres.
+
+## Développement
+
+```sh
+PYTHONPATH=src python3 -m unittest discover -s tests
+```
+
+Les tests utilisent un faux mir:ror : pas besoin de l'appareil.
+
+<sub>Projet indépendant, sans lien avec Violet ni ses successeurs. « mir:ror » et
+« Nabaztag » appartiennent à leurs propriétaires.</sub>

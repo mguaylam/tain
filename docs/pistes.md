@@ -20,6 +20,10 @@
    explorant l'interface `03`.
 4. **La palette (`0e`) et les dégradés**, pour des animations plus riches.
 5. **La cause des gels.**
+6. **Allumer une couleur quand on pose une puce.** C'est l'usage le plus
+   naturel, mais la commande arriverait pendant sa réaction d'origine, au moment
+   où il semble geler. À essayer avec un délai. La piste 1 l'éviterait.
+7. **Le côté des tiers 2 et 3** de l'anneau.
 
 ## Le firmware
 

@@ -87,7 +87,7 @@ sens donné ici a été vérifié.
 
 Les commandes `04 01` et `04 08` à `04 0b` peuvent laisser l'appareil sans programme. Le
 firmware n'a jamais été publié : mirware le téléchargeait depuis les serveurs
-de Violet, qui n'existent plus. `mirror.py` refuse de les envoyer.
+de Violet, qui n'existent plus. tain refuse de les envoyer.
 
 Les versions tiennent sur trois entiers de 16 bits, en gros-boutiste, que
 l'outil d'usine affiche avec un `0.` devant : sa capture montre `000E004E0331`
