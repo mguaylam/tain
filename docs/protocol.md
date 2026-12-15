@@ -265,7 +265,7 @@ program has it open. The rest of the time, the mir:ror's events have nowhere to
 go, and it apparently gets stuck waiting to send them.
 
 - With `tain ecoute` running, it handled 12 events in a row (tags and flips)
-  without freezing.
+  without freezing. It does not freeze either while connected to the web page.
 - On a frozen device, two events arrived in the very second it was opened, as if
   they had been waiting.
 - Several times it “woke up” when a program opened it, and froze after a program

@@ -65,3 +65,4 @@ still froze, then woke up by itself. Inconclusive.
 | `tain ecoute` for 60 s, on a device that had already frozen, through three levels of hubs | one removal and one placement of the same Ztamp within the first second, then nothing |
 | One state request right after that | answered normally: `04 64 00 fc` |
 | Replugged, then `tain ecoute` left running while placing and flipping | 12 events in a row, no freeze |
+| Connect it to the web page in Chromium | it does not freeze while the page is connected |
