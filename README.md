@@ -51,10 +51,12 @@ uv tool install .
 
 ## The web page
 
-`web/` is a page that talks to the mir:ror straight from the browser, through
+**Try it: <https://mguaylam.github.io/tain/>**
+
+It talks to the mir:ror straight from the browser, through
 WebHID: paint the ring, play little shows, and give each tag a name and its own
 tune. It needs Chrome, Chromium or Edge on a computer, and the udev rule above on
-Linux. Without a mir:ror, it can pretend to have one.
+Linux. Without a mir:ror, it can pretend to have one. To run it locally:
 
 ```sh
 python3 -m http.server -d web 8765
@@ -115,7 +117,7 @@ Choregraphie().couleur("rouge", led=1).couleur("vert", led=2).couleur("bleu", le
 
 ## Good to know
 
-- **It freezes when nothing is listening to it**, or so it seems. Keep
+- **It freezes when no program is listening to it.** Keep
   `tain ecoute` running, or the web page connected. Replugging it has always fixed
   it. [More about this](docs/protocol.md#why-it-freezes).
 - **tain never touches the firmware.** Of all the commands in interface `04`, it

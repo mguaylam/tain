@@ -19,19 +19,17 @@
 3. **`03 06` without parameters.** Phil (nomzit) heard “chirps” while exploring
    interface `03`.
 4. **The palette (`0e`) and fades**, for richer animations.
-5. **Confirm the cause of the freezes** (see
-   [protocol.md](protocol.md#why-it-freezes)). Experiment: with no program
-   listening, place a tag a few times until it stops reacting, then run
-   `tain ecoute`. The waiting events should arrive at once. If so, a small
-   background service would fix it, or the kernel option
-   `usbhid.quirks=0x1da8:0x1301:0x400` (`HID_QUIRK_ALWAYS_POLL`, not tried),
-   which makes Linux read it all the time.
+5. **Keep it awake all the time.** It freezes when no program is listening (see
+   [protocol.md](protocol.md#why-it-freezes)). A small background service would
+   fix that, or the kernel option `usbhid.quirks=0x1da8:0x1301:0x400`
+   (`HID_QUIRK_ALWAYS_POLL`, not tried), which makes Linux read it all the time.
 6. **Lighting a colour when a tag is placed.** This is the most natural use, but
    the command would arrive during its built-in reaction. To try with a delay.
 
 ## Connecting it to an ESP32
 
-It looks possible, but has not been tried. The mir:ror needs a USB **host**, so:
+It looks possible, but has not been tried. It would be a separate project: an
+ESPHome component. The mir:ror needs a USB **host**, so:
 
 - **Board**: an ESP32-S3, ESP32-S2 or ESP32-P4. The original ESP32, the C3 and
   the C6 cannot act as a USB host.
