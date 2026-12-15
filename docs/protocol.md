@@ -277,7 +277,7 @@ go, and it apparently gets stuck waiting to send them.
   code).
 
 So **keep the device open while using it**: with `tain ecoute`, or the
-[web page](../web/) while connected.
+[web page](https://mguaylam.github.io/tain/) while connected.
 
 Still unexplained:
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tain"
 version = "0.1.0"
-description = "Control the Violet mir:ror RFID reader on Linux"
+description = "Python library for the Violet mir:ror RFID reader on Linux"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
