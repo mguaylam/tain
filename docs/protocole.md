@@ -145,8 +145,8 @@ en retard ou plus du tout. Ne sonder que pour un diagnostic court.
 - **L'emplacement 12** est celui que mirware utilisait pour les chorégraphies
   envoyées par l'ordinateur (code). Il ne jouait jamais les autres
   emplacements directement.
-- Jouer un emplacement d'origine (0 ou 1) avec `03 04` ne montre rien et
-  bloque ses réactions jusqu'au rebranchement. `03 03` ne l'en a pas sorti
+- Jouer un emplacement d'origine avec `03 04` (0 : rien de visible, 1 : une
+  chorégraphie) bloque ses réactions jusqu'au rebranchement. `03 03` ne l'en a pas sorti
   lors de notre essai (vérifié).
 
 ## Envoyer et jouer une chorégraphie (vérifié)
